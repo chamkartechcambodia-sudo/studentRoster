@@ -1,0 +1,64 @@
+package com.stepitacademy.studentroster
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+/**
+ * Adapter is the bridge between the Student list (data) and the RecyclerView (UI).
+ *
+ * Three required overrides:
+ *   1. onCreateViewHolder — inflate item_student.xml when RecyclerView needs a NEW row view
+ *   2. onBindViewHolder   — bind data into a (possibly recycled) row view
+ *   3. getItemCount       — total number of rows
+ *
+ * The `onItemClick` parameter is a Kotlin lambda — a function passed as a value.
+ * The caller (MainActivity) decides what to do when a row is clicked; the adapter
+ * only knows "tell whoever cares that THIS student was tapped".
+ */
+class StudentAdapter(
+    private val students: List<Student>,
+    private val onItemClick: (Student) -> Unit
+) : RecyclerView.Adapter<StudentAdapter.StudentViewHolder>() {
+
+    /**
+     * `inner class` lets the ViewHolder access the adapter's properties directly
+     * (students, onItemClick) without having to pass them as constructor arguments.
+     */
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId: TextView = itemView.findViewById(R.id.tvId)
+
+        init {
+            // Attach the click listener ONCE here, not inside onBindViewHolder.
+            // Reason: this ViewHolder will be reused for many rows during scroll;
+            // re-attaching a listener every bind wastes allocations.
+            //
+            // We use bindingAdapterPosition (not the bind-time position) so the
+            // listener always reads the CURRENT position at click time — important
+            // for cases where the list changed since the row was bound.
+            itemView.setOnClickListener {
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    onItemClick(students[position])
+                }
+            }
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_student, parent, false)
+        return StudentViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+        val student = students[position]
+        holder.tvName.text = student.name
+        holder.tvId.text = student.id
+    }
+
+    override fun getItemCount(): Int = students.size
+}

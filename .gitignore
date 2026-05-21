@@ -1,0 +1,12 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+# Ignore Gradle build output in every module (root and app), not just root
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties

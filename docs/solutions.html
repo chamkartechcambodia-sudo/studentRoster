@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Roster App — Practice Exercise Solutions</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --code-fg: #1f2328;
+    --warn-bg: #fff8c5;
+    --warn-border: #d4a72c;
+    --tip-bg: #dafbe1;
+    --tip-border: #2da44e;
+    --danger-bg: #ffebe9;
+    --danger-border: #cf222e;
+    --easy: #2da44e;
+    --medium: #bf8700;
+    --hard: #cf222e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header.hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.2; }
+  header.hero p.subtitle { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge {
+    display: inline-block; padding: 2px 10px; font-size: 0.8rem;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; border: 1px solid #b6e3ff;
+  }
+
+  h2 { margin-top: 48px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+  h3 { margin-top: 32px; font-size: 1.2rem; }
+  h4 { margin-top: 20px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.9em;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-fg);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+  .filename {
+    display: inline-block; background: #1f2328; color: #fff;
+    padding: 4px 12px; border-radius: 6px 6px 0 0;
+    font-family: SFMono-Regular, Consolas, monospace; font-size: 0.82rem; margin-bottom: -1px;
+  }
+  .filename + pre { border-top-left-radius: 0; margin-top: 0; }
+
+  .exercise {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 22px 18px;
+    margin: 28px 0;
+  }
+  .exercise > .ex-head {
+    margin: 0 -22px 16px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    background: var(--code-bg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ex-head .num {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .level {
+    display: inline-block; padding: 2px 10px; font-size: 0.72rem;
+    border-radius: 999px; color: #fff; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .level.easy   { background: var(--easy); }
+  .level.medium { background: var(--medium); }
+  .level.hard   { background: var(--hard); }
+
+  .callout { border-left: 4px solid; padding: 12px 16px; border-radius: 4px; margin: 18px 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout.tip    { background: var(--tip-bg);    border-color: var(--tip-border); }
+  .callout.warn   { background: var(--warn-bg);   border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+
+  nav.toc {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px 20px; margin-bottom: 32px;
+  }
+  nav.toc h2 { margin: 0 0 8px; font-size: 1.1rem; border: none; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc .grp { font-weight: 700; margin-top: 10px; }
+
+  footer {
+    margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.9rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Practice Exercise Solutions</h1>
+  <p class="subtitle">Reference answers for the Student Roster App tutorial. Try it yourself <em>first</em> — then compare.</p>
+  <div class="meta">
+    <span class="badge">Kotlin</span>
+    <span class="badge">RecyclerView</span>
+    <span class="badge">Solutions</span>
+    <span class="badge">9 exercises</span>
+  </div>
+</header>
+
+<div class="callout warn">
+  <strong>Read me first</strong>
+  These are <em>one</em> correct way to solve each exercise, not the only way. The real learning happens when you struggle, get stuck, and debug on your own. Use this file to check yourself, not to skip the work.
+</div>
+
+<nav class="toc">
+  <h2>Solutions index</h2>
+  <ol>
+    <li class="grp">Easy</li>
+    <li><a href="#e1">E1 — Add 5 more students</a></li>
+    <li><a href="#e2">E2 — Change the divider color</a></li>
+    <li><a href="#e3">E3 — Add an email field</a></li>
+    <li class="grp">Medium</li>
+    <li><a href="#m1">M1 — Sort alphabetically by name</a></li>
+    <li><a href="#m2">M2 — Avatar circle with the first letter</a></li>
+    <li><a href="#m3">M3 — Switch to a 2-column grid</a></li>
+    <li class="grp">Hard</li>
+    <li><a href="#h1">H1 — Long-press listener</a></li>
+    <li><a href="#h2">H2 — Callback interface</a></li>
+    <li><a href="#h3">H3 — ListAdapter + DiffUtil</a></li>
+  </ol>
+</nav>
+
+<!-- ============================ EASY ============================ -->
+<h2>Easy</h2>
+
+<!-- E1 -->
+<div class="exercise" id="e1">
+  <div class="ex-head"><span class="level easy">Easy</span><span class="num">E1.</span> Add 5 more students to the list</div>
+
+  <p>Just extend the <code>listOf(...)</code> in <code>MainActivity</code>. You don't touch the adapter, the layout, or the ViewHolder — that's the whole point of the adapter pattern.</p>
+
+  <span class="filename">MainActivity.kt</span>
+<pre><code>val students = listOf(
+    Student("STEP2024001", "Sok Sophea"),
+    Student("STEP2024002", "Chan Dara"),
+    Student("STEP2024003", "Ly Sovann"),
+    Student("STEP2024004", "Heng Sreypov"),
+    Student("STEP2024005", "Pich Makara"),
+    // ↓ the 5 new students
+    Student("STEP2024006", "Nuon Sochea"),
+    Student("STEP2024007", "Ros Vichet"),
+    Student("STEP2024008", "Meas Chantrea"),
+    Student("STEP2024009", "Sam Bopha"),
+    Student("STEP2024010", "Kem Veasna")
+)</code></pre>
+
+  <div class="callout tip">
+    <strong>Why nothing else changes</strong>
+    <code>getItemCount()</code> returns <code>students.size</code>, so the RecyclerView automatically knows there are now 10 rows. The adapter scales with the data for free.
+  </div>
+</div>
+
+<!-- E2 -->
+<div class="exercise" id="e2">
+  <div class="ex-head"><span class="level easy">Easy</span><span class="num">E2.</span> Change the divider color</div>
+
+  <p>Create (or edit) the divider drawable and set a new <code>solid</code> color, then attach it to the decoration.</p>
+
+  <span class="filename">res/drawable/divider_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle"&gt;
+    &lt;size android:height="2dp" /&gt;
+    &lt;!-- Change this color to whatever you want.
+         ARGB: the first two hex digits are transparency. --&gt;
+    &lt;solid android:color="#FF1976D2" /&gt;   &lt;!-- a solid blue --&gt;
+&lt;/shape&gt;</code></pre>
+
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DividerItemDecoration
+
+val divider = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+ContextCompat.getDrawable(this, R.drawable.divider_student)?.let { drawable -&gt;
+    divider.setDrawable(drawable)
+}
+rvStudents.addItemDecoration(divider)</code></pre>
+
+  <div class="callout tip">
+    <strong>Color tip</strong>
+    Use <code>#22000000</code> for a subtle "12% black" hairline that looks good on both light and dark backgrounds. The leading <code>22</code> is the alpha (transparency) channel.
+  </div>
+</div>
+
+<!-- E3 -->
+<div class="exercise" id="e3">
+  <div class="ex-head"><span class="level easy">Easy</span><span class="num">E3.</span> Add a third TextView for the email</div>
+
+  <p>This touches three files: the model, the row layout, and the adapter binding.</p>
+
+  <h4>1. Update the data class</h4>
+  <span class="filename">Student.kt</span>
+<pre><code>data class Student(
+    val id: String,
+    val name: String,
+    val email: String          // ← new field
+)</code></pre>
+
+  <h4>2. Add the TextView to the row layout</h4>
+  <span class="filename">res/layout/item_student.xml</span>
+<pre><code>    &lt;TextView
+        android:id="@+id/tvId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="STEP2024001" /&gt;
+
+    &lt;!-- ↓ new email row --&gt;
+    &lt;TextView
+        android:id="@+id/tvEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="sophea@step.edu" /&gt;</code></pre>
+
+  <h4>3. Bind it in the adapter</h4>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    val tvName:  TextView = itemView.findViewById(R.id.tvName)
+    val tvId:    TextView = itemView.findViewById(R.id.tvId)
+    val tvEmail: TextView = itemView.findViewById(R.id.tvEmail)   // ← new
+    // …
+}
+
+override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+    val student = students[position]
+    holder.tvName.text  = student.name
+    holder.tvId.text    = student.id
+    holder.tvEmail.text = student.email                          // ← new
+}</code></pre>
+
+  <h4>4. Provide the email in the data</h4>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>Student("STEP2024001", "Sok Sophea", "sophea@step.edu"),
+Student("STEP2024002", "Chan Dara",  "dara@step.edu"),
+// …</code></pre>
+
+  <div class="callout danger">
+    <strong>Don't forget the data!</strong>
+    After adding a constructor parameter to <code>Student</code>, every <code>Student(...)</code> call in <code>MainActivity</code> will fail to compile until you add the email argument. That's Kotlin protecting you — fix them all.
+  </div>
+</div>
+
+<!-- ============================ MEDIUM ============================ -->
+<h2>Medium</h2>
+
+<!-- M1 -->
+<div class="exercise" id="m1">
+  <div class="ex-head"><span class="level medium">Medium</span><span class="num">M1.</span> Sort the list alphabetically by name</div>
+
+  <p>Sort the list <em>before</em> handing it to the adapter. <code>sortedBy</code> returns a new sorted list and leaves the original untouched.</p>
+
+  <span class="filename">MainActivity.kt</span>
+<pre><code>val students = listOf(
+    Student("STEP2024005", "Pich Makara"),
+    Student("STEP2024002", "Chan Dara"),
+    Student("STEP2024001", "Sok Sophea")
+    // …unsorted on purpose
+)
+
+// Sort A→Z by name, then pass to the adapter.
+val sortedStudents = students.sortedBy { it.name }
+
+rvStudents.adapter = StudentAdapter(sortedStudents) { clicked -&gt;
+    // …
+}</code></pre>
+
+  <div class="callout tip">
+    <strong>Variations</strong>
+    <ul>
+      <li><code>sortedByDescending { it.name }</code> — reverse (Z→A).</li>
+      <li><code>sortedBy { it.name.lowercase() }</code> — case-insensitive sort.</li>
+      <li><code>sortedWith(compareBy({ it.name }, { it.id }))</code> — sort by name, then by id for ties.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- M2 -->
+<div class="exercise" id="m2">
+  <div class="ex-head"><span class="level medium">Medium</span><span class="num">M2.</span> Avatar circle showing the first letter</div>
+
+  <p>The cleanest way to show a <em>letter</em> inside a circle is a <code>TextView</code> with a circular background — a plain <code>ImageView</code> can't draw text. (If you truly need an <code>ImageView</code>, you'd generate a bitmap; the TextView approach is far simpler and is what most apps do for letter avatars.)</p>
+
+  <h4>1. A circular background drawable</h4>
+  <span class="filename">res/drawable/bg_avatar_circle.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval"&gt;
+    &lt;solid android:color="#1976D2" /&gt;
+&lt;/shape&gt;</code></pre>
+
+  <h4>2. Wrap the row in a horizontal layout with the avatar on the left</h4>
+  <span class="filename">res/layout/item_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:background="?android:attr/selectableItemBackground"&gt;
+
+    &lt;!-- Avatar: a TextView styled as a colored circle --&gt;
+    &lt;TextView
+        android:id="@+id/tvAvatar"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginEnd="16dp"
+        tools:text="S" /&gt;
+
+    &lt;!-- The text column --&gt;
+    &lt;LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"&gt;
+
+        &lt;TextView
+            android:id="@+id/tvName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Sok Sophea" /&gt;
+
+        &lt;TextView
+            android:id="@+id/tvId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="?android:attr/textColorSecondary"
+            tools:text="STEP2024001" /&gt;
+    &lt;/LinearLayout&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+  <h4>3. Set the first letter in the adapter</h4>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    val tvAvatar: TextView = itemView.findViewById(R.id.tvAvatar)   // ← new
+    val tvName:   TextView = itemView.findViewById(R.id.tvName)
+    val tvId:     TextView = itemView.findViewById(R.id.tvId)
+    // …
+}
+
+override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+    val student = students[position]
+    holder.tvName.text = student.name
+    holder.tvId.text   = student.id
+
+    // First letter of the name, uppercased. firstOrNull guards empty names.
+    holder.tvAvatar.text = student.name
+        .firstOrNull()?.uppercase() ?: "?"
+}</code></pre>
+
+  <div class="callout tip">
+    <strong>Bonus: a color per student</strong>
+    Pick the circle color from the name so each student gets a stable color:
+    <pre style="margin-top:8px;"><code>val colors = listOf(0xFF1976D2, 0xFF388E3C, 0xFFD32F2F, 0xFF7B1FA2, 0xFFF57C00)
+val color = colors[Math.floorMod(student.name.hashCode(), colors.size)].toInt()
+holder.tvAvatar.background.setTint(color)</code></pre>
+  </div>
+</div>
+
+<!-- M3 -->
+<div class="exercise" id="m3">
+  <div class="ex-head"><span class="level medium">Medium</span><span class="num">M3.</span> Switch to a 2-column grid</div>
+
+  <p>Swap the LayoutManager. One line. That's the power of separating "how items are arranged" from "what the data is".</p>
+
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import androidx.recyclerview.widget.GridLayoutManager
+
+// Before:
+// rvStudents.layoutManager = LinearLayoutManager(this)
+
+// After: 2 columns
+rvStudents.layoutManager = GridLayoutManager(this, 2)</code></pre>
+
+  <div class="callout warn">
+    <strong>What you'll notice</strong>
+    <ul>
+      <li>The rows now flow into 2 columns — the adapter and item layout didn't change at all.</li>
+      <li>The <code>DividerItemDecoration</code> draws between rows, but looks odd in a grid (it doesn't draw vertical lines between columns). For grids, item spacing via a custom <code>ItemDecoration</code> usually looks better than dividers.</li>
+      <li>To make the cards look right in a grid, set the row's width to <code>match_parent</code> (the column already constrains it) and give each item a margin or a card background.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ HARD ============================ -->
+<h2>Hard</h2>
+
+<!-- H1 -->
+<div class="exercise" id="h1">
+  <div class="ex-head"><span class="level hard">Hard</span><span class="num">H1.</span> Long-press listener → Logcat</div>
+
+  <p>Add a <em>second</em> lambda to the adapter. The long-click listener must return a <code>Boolean</code>: <code>true</code> means "I handled it" (which also suppresses the normal click).</p>
+
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>class StudentAdapter(
+    private val students: List&lt;Student&gt;,
+    private val onItemClick: (Student) -&gt; Unit,
+    private val onItemLongClick: (Student) -&gt; Unit      // ← second lambda
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {
+
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId:   TextView = itemView.findViewById(R.id.tvId)
+
+        init {
+            itemView.setOnClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) onItemClick(students[pos])
+            }
+
+            itemView.setOnLongClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    onItemLongClick(students[pos])
+                    true     // event handled → don't also fire onClick
+                } else {
+                    false
+                }
+            }
+        }
+    }
+    // …onCreateViewHolder / onBindViewHolder / getItemCount unchanged…
+}</code></pre>
+
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import android.util.Log
+
+rvStudents.adapter = StudentAdapter(
+    students,
+    onItemClick = { clicked -&gt;
+        Toast.makeText(this, "Selected: ${clicked.name}", Toast.LENGTH_SHORT).show()
+    },
+    onItemLongClick = { longPressed -&gt;
+        Log.d("StudentRoster", "Long-pressed: ${longPressed.name} (${longPressed.id})")
+    }
+)</code></pre>
+
+  <div class="callout tip">
+    <strong>See the output</strong>
+    Open the <em>Logcat</em> panel in Android Studio and filter by the tag <code>StudentRoster</code>. Long-press a row and watch the message appear.
+  </div>
+</div>
+
+<!-- H2 -->
+<div class="exercise" id="h2">
+  <div class="ex-head"><span class="level hard">Hard</span><span class="num">H2.</span> Convert the lambda into a callback interface</div>
+
+  <p>Some teams prefer a named interface over lambdas — it self-documents and groups related callbacks. Here's the same behavior expressed as an interface.</p>
+
+  <h4>1. Define the interface</h4>
+  <span class="filename">StudentAdapter.kt (top of file)</span>
+<pre><code>interface OnStudentClickListener {
+    fun onStudentClick(student: Student)
+    fun onStudentLongClick(student: Student)
+}</code></pre>
+
+  <h4>2. Take the interface in the constructor</h4>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>class StudentAdapter(
+    private val students: List&lt;Student&gt;,
+    private val listener: OnStudentClickListener         // ← interface instead of lambdas
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {
+
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId:   TextView = itemView.findViewById(R.id.tvId)
+
+        init {
+            itemView.setOnClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) listener.onStudentClick(students[pos])
+            }
+            itemView.setOnLongClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    listener.onStudentLongClick(students[pos]); true
+                } else false
+            }
+        }
+    }
+    // …rest unchanged…
+}</code></pre>
+
+  <h4>3. Implement it in the Activity</h4>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>class MainActivity : AppCompatActivity(), OnStudentClickListener {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // …
+        rvStudents.adapter = StudentAdapter(students, this)   // ← Activity IS the listener
+    }
+
+    override fun onStudentClick(student: Student) {
+        Toast.makeText(this, "Selected: ${student.name}", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onStudentLongClick(student: Student) {
+        Log.d("StudentRoster", "Long-pressed: ${student.name}")
+    }
+}</code></pre>
+
+  <h4>Lambda vs. interface — which is cleaner?</h4>
+  <table>
+    <thead><tr><th></th><th>Lambda</th><th>Interface</th></tr></thead>
+    <tbody>
+      <tr><td>Few callbacks (1–2)</td><td>✅ Less boilerplate</td><td>Heavier</td></tr>
+      <tr><td>Many related callbacks</td><td>Long parameter list</td><td>✅ Groups them, self-documents</td></tr>
+      <tr><td>Reusability across screens</td><td>OK</td><td>✅ Named contract</td></tr>
+      <tr><td>Modern Kotlin style</td><td>✅ Idiomatic</td><td>More "Java-like"</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> for 1–2 callbacks, lambdas win on readability. As the number grows, an interface keeps the call site tidy. Both are correct — know when to reach for each.</p>
+</div>
+
+<!-- H3 -->
+<div class="exercise" id="h3">
+  <div class="ex-head"><span class="level hard">Hard</span><span class="num">H3.</span> Migrate to ListAdapter + DiffUtil</div>
+
+  <p><code>ListAdapter</code> is a smarter base class. Instead of <code>notifyDataSetChanged()</code> (which redraws everything), it uses <code>DiffUtil</code> on a background thread to compute the minimal set of changes and animates them. This is the modern standard.</p>
+
+  <h4>1. Rewrite the adapter to extend ListAdapter</h4>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>package com.stepitacademy.studentroster
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+
+class StudentAdapter(
+    private val onItemClick: (Student) -&gt; Unit
+) : ListAdapter&lt;Student, StudentAdapter.StudentViewHolder&gt;(StudentDiffCallback) {
+
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId:   TextView = itemView.findViewById(R.id.tvId)
+
+        init {
+            itemView.setOnClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) onItemClick(getItem(pos))
+            }
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_student, parent, false)
+        return StudentViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+        val student = getItem(position)          // ← getItem(), not students[position]
+        holder.tvName.text = student.name
+        holder.tvId.text   = student.id
+    }
+
+    // No getItemCount() and no students list — ListAdapter manages both for you.
+
+    companion object {
+        val StudentDiffCallback = object : DiffUtil.ItemCallback&lt;Student&gt;() {
+            // Are these the SAME item? (compare stable IDs)
+            override fun areItemsTheSame(oldItem: Student, newItem: Student): Boolean =
+                oldItem.id == newItem.id
+
+            // Has the CONTENT changed? data class equality does this for us.
+            override fun areContentsTheSame(oldItem: Student, newItem: Student): Boolean =
+                oldItem == newItem
+        }
+    }
+}</code></pre>
+
+  <h4>2. Submit the list instead of passing it to the constructor</h4>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>val adapter = StudentAdapter { clicked -&gt;
+    Toast.makeText(this, "Selected: ${clicked.name}", Toast.LENGTH_SHORT).show()
+}
+rvStudents.adapter = adapter
+
+// Hand the data to the adapter. DiffUtil figures out what changed.
+adapter.submitList(students)</code></pre>
+
+  <div class="callout tip">
+    <strong>Now updates are easy and animated</strong>
+    Want to add, remove, or sort later? Just build a new list and call <code>adapter.submitList(newList)</code>. DiffUtil computes the diff off the main thread and animates only the rows that actually changed — no manual <code>notifyItemInserted</code> bookkeeping.
+    <pre style="margin-top:8px;"><code>// Example: sort on a button click
+adapter.submitList(students.sortedBy { it.name })</code></pre>
+  </div>
+
+  <div class="callout danger">
+    <strong>Why <code>areItemsTheSame</code> uses <code>id</code>, not <code>==</code></strong>
+    <code>areItemsTheSame</code> answers "is this the same student?" — so compare a stable identity (the <code>id</code>). <code>areContentsTheSame</code> answers "did this student's displayed data change?" — for a <code>data class</code>, plain <code>==</code> already compares all fields. Getting these two backwards causes wrong or missing animations.
+  </div>
+</div>
+
+<footer>
+  STEP IT Academy — Android Kotlin Course (Module 5 · Day 19–20).<br />
+  Instructor: Magn — Practice Exercise Solutions for the Student Roster App.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Roster App — Step-by-Step Tutorial</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --code-fg: #1f2328;
+    --warn-bg: #fff8c5;
+    --warn-border: #d4a72c;
+    --tip-bg: #dafbe1;
+    --tip-border: #2da44e;
+    --danger-bg: #ffebe9;
+    --danger-border: #cf222e;
+    --step-bg: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  header.hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+  header.hero p.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    border: 1px solid #b6e3ff;
+  }
+  h2 {
+    margin-top: 48px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.6rem;
+  }
+  h3 {
+    margin-top: 32px;
+    font-size: 1.2rem;
+  }
+  h4 {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+  .filename {
+    display: inline-block;
+    background: #1f2328;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px 6px 0 0;
+    font-family: SFMono-Regular, Consolas, monospace;
+    font-size: 0.82rem;
+    margin-bottom: -1px;
+  }
+  .filename + pre {
+    border-top-left-radius: 0;
+    margin-top: 0;
+  }
+
+  .step {
+    background: var(--step-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+  .step .step-number {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .step h3 {
+    margin: 0 0 10px;
+  }
+
+  .callout {
+    border-left: 4px solid;
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin: 18px 0;
+  }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout.tip    { background: var(--tip-bg);    border-color: var(--tip-border); }
+  .callout.warn   { background: var(--warn-bg);   border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--code-bg); }
+
+  nav.toc {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+  nav.toc h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    border: none;
+    padding: 0;
+  }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc li { margin: 3px 0; }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+  }
+  .checklist li {
+    padding-left: 28px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Student Roster App</h1>
+  <p class="subtitle">A step-by-step tutorial — build your first <strong>RecyclerView</strong> screen in Kotlin.</p>
+  <div class="meta">
+    <span class="badge">Kotlin</span>
+    <span class="badge">RecyclerView</span>
+    <span class="badge">View Binding-free</span>
+    <span class="badge">Beginner</span>
+    <span class="badge">~45 minutes</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>What you'll build</h2>
+  <p style="margin:8px 0 12px;">A simple Android screen that displays a scrollable list of 15 students. Each row shows the student's name and ID; tapping a row shows a Toast with the selection.</p>
+  <h2>Table of contents</h2>
+  <ol>
+    <li><a href="#objectives">Learning objectives</a></li>
+    <li><a href="#prereq">Prerequisites</a></li>
+    <li><a href="#overview">The big picture: how RecyclerView works</a></li>
+    <li><a href="#step1">Step 1 — Create the project</a></li>
+    <li><a href="#step2">Step 2 — Add the RecyclerView dependency</a></li>
+    <li><a href="#step3">Step 3 — Design the data model</a></li>
+    <li><a href="#step4">Step 4 — Design the row layout (item_student.xml)</a></li>
+    <li><a href="#step5">Step 5 — Place the RecyclerView in activity_main.xml</a></li>
+    <li><a href="#step6">Step 6 — Write the StudentAdapter</a></li>
+    <li><a href="#step7">Step 7 — Wire everything up in MainActivity</a></li>
+    <li><a href="#step8">Step 8 — Add row click handling</a></li>
+    <li><a href="#step9">Step 9 — Add a divider between items</a></li>
+    <li><a href="#run">Run the app</a></li>
+    <li><a href="#exercises">Practice exercises</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#recap">Recap &amp; key vocabulary</a></li>
+  </ol>
+</nav>
+
+<!-- ====================================================== -->
+<h2 id="objectives">Learning objectives</h2>
+<p>By the end of this tutorial you will be able to:</p>
+<ul>
+  <li>Explain what a <strong>RecyclerView</strong> is and why Android recycles its rows.</li>
+  <li>Define a <strong>data class</strong> in Kotlin and use it as a model.</li>
+  <li>Design an item layout in XML and inflate it from code.</li>
+  <li>Write a <strong>RecyclerView.Adapter</strong> with a <strong>ViewHolder</strong>.</li>
+  <li>Hook up a <strong>LayoutManager</strong>, an adapter, and a click listener.</li>
+  <li>Add an <strong>ItemDecoration</strong> to draw dividers between rows.</li>
+</ul>
+
+<!-- ====================================================== -->
+<h2 id="prereq">Prerequisites</h2>
+<ul>
+  <li>Android Studio (Hedgehog or newer).</li>
+  <li>A working Android emulator or a physical device with USB debugging enabled.</li>
+  <li>Basic Kotlin knowledge: classes, functions, lambdas, and <code>val</code>/<code>var</code>.</li>
+  <li>You have already built a "Hello World" Android app at least once.</li>
+</ul>
+
+<!-- ====================================================== -->
+<h2 id="overview">The big picture: how RecyclerView works</h2>
+<p>Imagine you need to show 10,000 students on screen. If you created 10,000 <code>TextView</code> objects, the app would run out of memory.</p>
+<p>Android solves this with <strong>recycling</strong>: it creates only as many row views as fit on the screen (say, 8–10), and reuses them as you scroll. When a row scrolls off the top, Android grabs that same view, fills it with new data, and shows it at the bottom.</p>
+
+<p>Three pieces collaborate to make this work:</p>
+<table>
+  <thead>
+    <tr><th>Piece</th><th>Job</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>LayoutManager</strong></td>
+      <td>Decides <em>where</em> rows go on screen (vertical list, horizontal list, grid…).</td>
+    </tr>
+    <tr>
+      <td><strong>Adapter</strong></td>
+      <td>Knows the data. Creates row views and binds data into them.</td>
+    </tr>
+    <tr>
+      <td><strong>ViewHolder</strong></td>
+      <td>Holds references to the views inside one row so we don't call <code>findViewById</code> over and over.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout tip">
+  <strong>Mental model</strong>
+  The RecyclerView is the <em>stage</em>. The LayoutManager is the <em>seating arrangement</em>. The Adapter is the <em>director</em> who tells each actor (ViewHolder) what to say.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step1">Step 1 — Create the project</h2>
+
+<div class="step">
+  <span class="step-number">STEP 1</span>
+  <h3>Create a new Empty Views Activity</h3>
+  <ol>
+    <li>Open Android Studio and choose <em>New Project → Empty Views Activity</em>.</li>
+    <li>Set <strong>Name</strong> to <code>StudentRosterApp</code>.</li>
+    <li>Set <strong>Package name</strong> to <code>com.stepitacademy.studentroster</code>.</li>
+    <li>Set <strong>Language</strong> to Kotlin and <strong>Minimum SDK</strong> to API 26 or higher.</li>
+    <li>Click <em>Finish</em> and wait for Gradle to sync.</li>
+  </ol>
+</div>
+
+<div class="callout warn">
+  <strong>Why "Views Activity" and not "Compose"?</strong>
+  This course teaches the classic XML-based UI toolkit first, because it's still the foundation of most existing Android apps and most job interviews. We'll cover Jetpack Compose in a later module.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step2">Step 2 — Add the RecyclerView dependency</h2>
+
+<p>RecyclerView lives in the AndroidX library — it's not in the Android SDK by default. We need to declare it in the module-level Gradle file.</p>
+
+<span class="filename">app/build.gradle.kts</span>
+<pre><code>dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.recyclerview)   // ← add this line
+    implementation(libs.androidx.constraintlayout)
+}</code></pre>
+
+<p>And in your version catalog, add the version + library entries:</p>
+
+<span class="filename">gradle/libs.versions.toml</span>
+<pre><code>[versions]
+recyclerview = "1.3.2"
+
+[libraries]
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }</code></pre>
+
+<p>Click <strong>Sync Now</strong> when Android Studio prompts you.</p>
+
+<!-- ====================================================== -->
+<h2 id="step3">Step 3 — Design the data model</h2>
+
+<p>What does a "student" look like in code? For this tutorial, two fields are enough: an <strong>ID</strong> and a <strong>name</strong>.</p>
+
+<div class="step">
+  <span class="step-number">STEP 3</span>
+  <h3>Create the Student data class</h3>
+  <ol>
+    <li>In the Project panel, right-click <code>java/com.stepitacademy.studentroster</code>.</li>
+    <li>Choose <em>New → Kotlin Class/File → Class</em>, name it <code>Student</code>.</li>
+    <li>Replace the file contents with the code below.</li>
+  </ol>
+</div>
+
+<span class="filename">Student.kt</span>
+<pre><code>package com.stepitacademy.studentroster
+
+data class Student(
+    val id: String,
+    val name: String
+)</code></pre>
+
+<div class="callout tip">
+  <strong>Why <code>data class</code>?</strong>
+  A Kotlin <code>data class</code> auto-generates <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code>, and <code>copy()</code>. This will pay off later when we move to <code>DiffUtil</code> for efficient list updates.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step4">Step 4 — Design the row layout</h2>
+
+<p>Every RecyclerView row is a tiny XML layout. We need one for a student — name on top, ID below it.</p>
+
+<div class="step">
+  <span class="step-number">STEP 4</span>
+  <h3>Create item_student.xml</h3>
+  <ol>
+    <li>Right-click <code>res/layout</code> → <em>New → Layout Resource File</em>.</li>
+    <li>Name it <code>item_student</code>, root element <code>LinearLayout</code>, click <em>OK</em>.</li>
+    <li>Paste the code below.</li>
+  </ol>
+</div>
+
+<span class="filename">res/layout/item_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="?android:attr/selectableItemBackground"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Sok Sophea" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="STEP2024001" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+<h4>Key points</h4>
+<ul>
+  <li><code>layout_height="wrap_content"</code> — a row is only as tall as its content.</li>
+  <li><code>?android:attr/selectableItemBackground</code> — gives a built-in ripple effect when tapped.</li>
+  <li><code>tools:text="…"</code> — preview text shown only in Android Studio's design view, not at runtime.</li>
+</ul>
+
+<!-- ====================================================== -->
+<h2 id="step5">Step 5 — Place the RecyclerView in activity_main.xml</h2>
+
+<p>Replace the default <code>ConstraintLayout</code> + "Hello World" TextView with a single RecyclerView that fills the screen.</p>
+
+<span class="filename">res/layout/activity_main.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;androidx.recyclerview.widget.RecyclerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rvStudents"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:listitem="@layout/item_student"
+    tools:itemCount="6" /&gt;</code></pre>
+
+<div class="callout tip">
+  <strong>The <code>tools:</code> attributes</strong>
+  <code>tools:listitem</code> and <code>tools:itemCount</code> tell Android Studio's design preview which layout to draw and how many — purely a design-time helper, ignored at runtime.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step6">Step 6 — Write the StudentAdapter</h2>
+
+<p>The adapter is the bridge between the list of <code>Student</code> objects and the RecyclerView. It has three required methods.</p>
+
+<div class="step">
+  <span class="step-number">STEP 6</span>
+  <h3>Create StudentAdapter.kt</h3>
+  <p>Right-click the package → <em>New → Kotlin Class/File → Class</em>, name it <code>StudentAdapter</code>, paste:</p>
+</div>
+
+<span class="filename">StudentAdapter.kt</span>
+<pre><code>package com.stepitacademy.studentroster
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+class StudentAdapter(
+    private val students: List&lt;Student&gt;
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {
+
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId: TextView = itemView.findViewById(R.id.tvId)
+    }
+
+    // 1. Called when the RecyclerView needs a NEW row view.
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudentViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_student, parent, false)
+        return StudentViewHolder(view)
+    }
+
+    // 2. Called when a (possibly recycled) row view needs data.
+    override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+        val student = students[position]
+        holder.tvName.text = student.name
+        holder.tvId.text = student.id
+    }
+
+    // 3. How many rows in total?
+    override fun getItemCount(): Int = students.size
+}</code></pre>
+
+<h4>Why a ViewHolder?</h4>
+<p><code>findViewById</code> is relatively slow. By caching <code>tvName</code> and <code>tvId</code> on the ViewHolder, we look them up <em>once</em> per row and reuse them every time the row is rebound during scrolling. Without ViewHolders, scrolling would lag.</p>
+
+<!-- ====================================================== -->
+<h2 id="step7">Step 7 — Wire everything up in MainActivity</h2>
+
+<p>Now we have the data, the layout, and the adapter. Time to glue them together.</p>
+
+<span class="filename">MainActivity.kt</span>
+<pre><code>package com.stepitacademy.studentroster
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // Sample student data.
+        val students = listOf(
+            Student("STEP2024001", "Sok Sophea"),
+            Student("STEP2024002", "Chan Dara"),
+            Student("STEP2024003", "Ly Sovann"),
+            Student("STEP2024004", "Heng Sreypov"),
+            Student("STEP2024005", "Pich Makara")
+            // …add as many as you like
+        )
+
+        // 1. Find the RecyclerView declared in activity_main.xml
+        val rvStudents = findViewById&lt;RecyclerView&gt;(R.id.rvStudents)
+
+        // 2. LayoutManager decides HOW items are arranged.
+        rvStudents.layoutManager = LinearLayoutManager(this)
+
+        // 3. Adapter supplies the data.
+        rvStudents.adapter = StudentAdapter(students)
+    }
+}</code></pre>
+
+<p>Run the app at this point — you should see a scrollable list of students.</p>
+
+<div class="callout warn">
+  <strong>If nothing shows up</strong>
+  Double-check that you set <em>both</em> the <code>layoutManager</code> <strong>and</strong> the <code>adapter</code>. Forgetting either one results in a silent empty screen — no crash, no log.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step8">Step 8 — Add row click handling</h2>
+
+<p>An adapter shouldn't know about Toasts, Activities, or navigation. So we'll let the caller decide what happens on click, by passing a lambda into the adapter.</p>
+
+<h4>Update the adapter</h4>
+<span class="filename">StudentAdapter.kt</span>
+<pre><code>class StudentAdapter(
+    private val students: List&lt;Student&gt;,
+    private val onItemClick: (Student) -&gt; Unit          // ← new parameter
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {
+
+    inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvName: TextView = itemView.findViewById(R.id.tvName)
+        val tvId:   TextView = itemView.findViewById(R.id.tvId)
+
+        init {
+            // Attach the listener ONCE per ViewHolder, not on every bind.
+            itemView.setOnClickListener {
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    onItemClick(students[position])
+                }
+            }
+        }
+    }
+
+    // …onCreateViewHolder / onBindViewHolder / getItemCount unchanged…
+}</code></pre>
+
+<h4>Update MainActivity to pass a lambda</h4>
+<span class="filename">MainActivity.kt</span>
+<pre><code>rvStudents.adapter = StudentAdapter(students) { clickedStudent -&gt;
+    Toast.makeText(
+        this,
+        "Selected: ${clickedStudent.name} (${clickedStudent.id})",
+        Toast.LENGTH_SHORT
+    ).show()
+}</code></pre>
+
+<p>Don't forget to add the import:</p>
+<pre><code>import android.widget.Toast</code></pre>
+
+<div class="callout danger">
+  <strong>Why <code>bindingAdapterPosition</code> and not the <code>position</code> parameter?</strong>
+  The <code>position</code> in <code>onBindViewHolder</code> is captured at bind time. By the time the user actually taps, the list may have changed and that position can be stale or invalid. <code>bindingAdapterPosition</code> returns the <em>current</em> position at click time, and returns <code>NO_POSITION</code> if the row is in the middle of being removed.
+</div>
+
+<!-- ====================================================== -->
+<h2 id="step9">Step 9 — Add a divider between items</h2>
+
+<p>Right now the rows blur into each other. The cleanest fix is <code>DividerItemDecoration</code> — a built-in class that draws thin lines between items without touching the item layout or the adapter.</p>
+
+<span class="filename">MainActivity.kt (additions)</span>
+<pre><code>import androidx.recyclerview.widget.DividerItemDecoration
+// …
+
+rvStudents.layoutManager = LinearLayoutManager(this)
+
+// Draw a horizontal line under every row.
+rvStudents.addItemDecoration(
+    DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+)
+
+rvStudents.adapter = StudentAdapter(students) { /* … */ }</code></pre>
+
+<div class="callout tip">
+  <strong>Three concerns, three places</strong>
+  Notice how each concern lives in its own place:
+  <ul>
+    <li><strong>Layout</strong> of each row → <code>item_student.xml</code></li>
+    <li><strong>Behavior</strong> on tap → adapter + lambda</li>
+    <li><strong>Spacing between rows</strong> → ItemDecoration</li>
+  </ul>
+  This separation is what makes RecyclerView so flexible.
+</div>
+
+<h4>Customizing the divider (optional)</h4>
+<p>The default divider uses the platform's <code>listDivider</code> drawable. To use your own, define a drawable:</p>
+
+<span class="filename">res/drawable/divider_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle"&gt;
+    &lt;size android:height="1dp" /&gt;
+    &lt;solid android:color="#22000000" /&gt;
+&lt;/shape&gt;</code></pre>
+
+<p>Then attach it:</p>
+<pre><code>val divider = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+ContextCompat.getDrawable(this, R.drawable.divider_student)?.let {
+    divider.setDrawable(it)
+}
+rvStudents.addItemDecoration(divider)</code></pre>
+
+<!-- ====================================================== -->
+<h2 id="run">Run the app</h2>
+<ol>
+  <li>Press <kbd>Shift</kbd>+<kbd>F10</kbd> (or the green ▶ button) to build and run.</li>
+  <li>Pick an emulator or a connected device.</li>
+  <li>You should see a list of students, each row separated by a thin line.</li>
+  <li>Tap any row — a Toast pops up with the student's name and ID.</li>
+</ol>
+
+<!-- ====================================================== -->
+<h2 id="exercises">Practice exercises</h2>
+<p>Now that the baseline works, try these on your own. They get progressively harder.</p>
+
+<h3>Easy</h3>
+<ol>
+  <li>Add 5 more students to the list. Notice how nothing else changes — the adapter handles it.</li>
+  <li>Change the divider color by editing <code>divider_student.xml</code>.</li>
+  <li>Add a third <code>TextView</code> to <code>item_student.xml</code> for the student's email. Update the <code>Student</code> data class accordingly.</li>
+</ol>
+
+<h3>Medium</h3>
+<ol>
+  <li>Sort the list alphabetically by name before passing it to the adapter. Hint: <code>students.sortedBy { it.name }</code>.</li>
+  <li>Add an <em>avatar</em> circle on the left of each row using <code>ImageView</code>, showing the first letter of the name.</li>
+  <li>Replace <code>LinearLayoutManager</code> with <code>GridLayoutManager(this, 2)</code> and see what happens.</li>
+</ol>
+
+<h3>Hard</h3>
+<ol>
+  <li>Add a long-press listener that prints "Long-pressed: …" to Logcat. Pass a second lambda into the adapter.</li>
+  <li>Convert the click lambda into a callback <strong>interface</strong> (<code>OnStudentClickListener</code>) and compare which feels cleaner.</li>
+  <li>Migrate the adapter from <code>RecyclerView.Adapter</code> to <code>ListAdapter</code> + <code>DiffUtil</code>. (Preview for the next module.)</li>
+</ol>
+
+<!-- ====================================================== -->
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Blank white screen, no crash</td>
+      <td>You forgot to set the <code>layoutManager</code> or the <code>adapter</code>.</td>
+      <td>Make sure both lines are present in <code>onCreate</code>.</td>
+    </tr>
+    <tr>
+      <td><code>NullPointerException</code> on <code>tvName.text</code></td>
+      <td>An ID mismatch between <code>item_student.xml</code> and the ViewHolder.</td>
+      <td>Check both files use the exact same <code>@+id/tvName</code> and <code>@+id/tvId</code>.</td>
+    </tr>
+    <tr>
+      <td>List renders but no dividers</td>
+      <td>Missing <code>addItemDecoration</code>, or the dark theme made the default divider invisible.</td>
+      <td>Add a custom <code>divider_student.xml</code> with an explicit color.</td>
+    </tr>
+    <tr>
+      <td>Click fires the wrong student</td>
+      <td>Using stale <code>position</code> from <code>onBindViewHolder</code>.</td>
+      <td>Read the current position from <code>bindingAdapterPosition</code> inside the click listener.</td>
+    </tr>
+    <tr>
+      <td>Scroll feels janky</td>
+      <td>Doing heavy work inside <code>onBindViewHolder</code>.</td>
+      <td>Move computation out of <code>onBindViewHolder</code> — it must be fast.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ====================================================== -->
+<h2 id="recap">Recap &amp; key vocabulary</h2>
+
+<ul class="checklist">
+  <li>I can explain the role of <strong>LayoutManager</strong>, <strong>Adapter</strong>, and <strong>ViewHolder</strong>.</li>
+  <li>I created a <strong>data class</strong> in Kotlin and used it as a model.</li>
+  <li>I inflated a row layout from XML inside <code>onCreateViewHolder</code>.</li>
+  <li>I bound data inside <code>onBindViewHolder</code>.</li>
+  <li>I implemented row click handling via a Kotlin <strong>lambda</strong>.</li>
+  <li>I used <code>DividerItemDecoration</code> to add separators between rows.</li>
+</ul>
+
+<h3>Vocabulary</h3>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>RecyclerView</td><td>Scrollable container that recycles row views for efficiency.</td></tr>
+    <tr><td>Adapter</td><td>Object that supplies data to and binds views for a RecyclerView.</td></tr>
+    <tr><td>ViewHolder</td><td>Holds cached references to the views inside one row.</td></tr>
+    <tr><td>LayoutManager</td><td>Positions rows on screen (linear, grid, staggered).</td></tr>
+    <tr><td>ItemDecoration</td><td>Draws extra graphics around or between items (dividers, spacing, headers).</td></tr>
+    <tr><td>Inflate</td><td>Read an XML layout and turn it into a <code>View</code> object in memory.</td></tr>
+    <tr><td>Lambda</td><td>A function passed as a value — used here for click callbacks.</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  STEP IT Academy — Android Kotlin Course (Module 5 · Day 19–20).<br />
+  Instructor: Magn — Tutorial for the Student Roster App.
+</footer>
+
+</div>
+</body>
+</html>
