@@ -10,3 +10,5 @@ build/
 .externalNativeBuild
 .cxx
 local.properties
+# Local Claude Code tooling/config — not part of the course repo
+.claude/
