@@ -30,6 +30,7 @@ class StudentAdapter(
     inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvName: TextView = itemView.findViewById(R.id.tvName)
         val tvId: TextView = itemView.findViewById(R.id.tvId)
+        val tvMail: TextView = itemView.findViewById(R.id.textMail)
 
         init {
             // Attach the click listener ONCE here, not inside onBindViewHolder.
@@ -58,6 +59,7 @@ class StudentAdapter(
         val student = students[position]
         holder.tvName.text = student.name
         holder.tvId.text = student.id
+        holder.tvMail.text = student.email
     }
 
     override fun getItemCount(): Int = students.size

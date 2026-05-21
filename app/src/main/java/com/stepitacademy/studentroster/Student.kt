@@ -8,5 +8,6 @@ package com.stepitacademy.studentroster
  */
 data class Student(
     val id: String,
-    val name: String
+    val name: String,
+    val email: String
 )
