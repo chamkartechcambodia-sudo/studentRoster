@@ -1,5 +1,6 @@
 package com.stepitacademy.studentroster
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +29,7 @@ class StudentAdapter(
      * (students, onItemClick) without having to pass them as constructor arguments.
      */
     inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvAvatar: TextView = itemView.findViewById(R.id.tvAvatar)
         val tvName: TextView = itemView.findViewById(R.id.tvName)
         val tvId: TextView = itemView.findViewById(R.id.tvId)
         val tvMail: TextView = itemView.findViewById(R.id.textMail)
@@ -60,7 +62,28 @@ class StudentAdapter(
         holder.tvName.text = student.name
         holder.tvId.text = student.id
         holder.tvMail.text = student.email
+
+        // M2: avatar = first letter of the name, uppercased.
+        //     firstOrNull() guards against an empty name string.
+        holder.tvAvatar.text = student.name.firstOrNull()?.uppercase() ?: "?"
+
+        // M2 (bonus): a stable color per student, picked from a small palette.
+        //     Using backgroundTintList (not setTint on the shared drawable) avoids
+        //     mutating the drawable that every row reuses.
+        val color = AVATAR_COLORS[student.name.hashCode().mod(AVATAR_COLORS.size)]
+        holder.tvAvatar.backgroundTintList = ColorStateList.valueOf(color)
     }
 
     override fun getItemCount(): Int = students.size
+
+    companion object {
+        private val AVATAR_COLORS = listOf(
+            0xFF1976D2.toInt(), // blue
+            0xFF388E3C.toInt(), // green
+            0xFFD32F2F.toInt(), // red
+            0xFF7B1FA2.toInt(), // purple
+            0xFFF57C00.toInt(), // orange
+            0xFF00796B.toInt()  // teal
+        )
+    }
 }

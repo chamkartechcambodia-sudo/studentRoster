@@ -5,7 +5,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DividerItemDecoration
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
@@ -40,8 +40,8 @@ class MainActivity : AppCompatActivity() {
         val rvStudents = findViewById<RecyclerView>(R.id.rvStudents)
 
         // 2. LayoutManager decides HOW items are arranged on screen.
-        //    LinearLayoutManager = vertical list (the most common layout)
-        rvStudents.layoutManager = LinearLayoutManager(this)
+        //    M3: GridLayoutManager arranges items in a grid — here, 2 columns.
+        rvStudents.layoutManager = GridLayoutManager(this, 2)
 
         // 2b. ItemDecoration draws a thin horizontal line between each row.
         //     DividerItemDecoration uses the platform's listDivider drawable by default.
@@ -52,12 +52,13 @@ class MainActivity : AppCompatActivity() {
         }
         rvStudents.addItemDecoration(divider)
 
+        // M1: sort the list alphabetically by name BEFORE handing it to the adapter.
+        //     sortedBy returns a NEW list; the original `students` is left untouched.
+        val sortedStudents = students.sortedBy { it.name }
+
         // 3. Adapter supplies the data, inflates each row view,
         //    and tells us back here which student was clicked.
-        //    The trailing-lambda syntax below is equivalent to:
-        //        StudentAdapter(students, { clickedStudent -> ... })
-        rvStudents.adapter = StudentAdapter(students)
-        { clickedStudent ->
+        rvStudents.adapter = StudentAdapter(sortedStudents) { clickedStudent ->
             Toast.makeText(
                 this,
                 "Selected: ${clickedStudent.name} (${clickedStudent.id})",
