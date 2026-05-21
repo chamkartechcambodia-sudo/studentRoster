@@ -70,8 +70,8 @@ class StudentAdapter(
         // M2 (bonus): a stable color per student, picked from a small palette.
         //     Using backgroundTintList (not setTint on the shared drawable) avoids
         //     mutating the drawable that every row reuses.
-        val color = AVATAR_COLORS[student.name.hashCode().mod(AVATAR_COLORS.size)]
-        holder.tvAvatar.backgroundTintList = ColorStateList.valueOf(color)
+      //  val color = AVATAR_COLORS[student.name.hashCode().mod(AVATAR_COLORS.size)]
+      //  holder.tvAvatar.backgroundTintList = ColorStateList.valueOf(color)
     }
 
     override fun getItemCount(): Int = students.size
