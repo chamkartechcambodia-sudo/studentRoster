@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Roster App — Hard Exercises Step-by-Step Guide</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --code-fg: #1f2328;
+    --warn-bg: #fff8c5;
+    --warn-border: #d4a72c;
+    --tip-bg: #dafbe1;
+    --tip-border: #2da44e;
+    --danger-bg: #ffebe9;
+    --danger-border: #cf222e;
+    --hard: #cf222e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--fg); line-height: 1.6; font-size: 16px;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.2; }
+  header.hero p.subtitle { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge {
+    display: inline-block; padding: 2px 10px; font-size: 0.8rem;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; border: 1px solid #b6e3ff;
+  }
+
+  h2 { margin-top: 48px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+  h3 { margin-top: 32px; font-size: 1.2rem; }
+  h4 { margin-top: 20px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  kbd {
+    background: #eaeef2; border: 1px solid #d0d7de; border-bottom-width: 2px;
+    border-radius: 4px; padding: 1px 6px; font-size: 0.82rem; font-family: monospace;
+  }
+
+  code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.9em;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-fg);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+  .filename {
+    display: inline-block; background: #1f2328; color: #fff;
+    padding: 4px 12px; border-radius: 6px 6px 0 0;
+    font-family: SFMono-Regular, Consolas, monospace; font-size: 0.82rem; margin-bottom: -1px;
+  }
+  .filename + pre { border-top-left-radius: 0; margin-top: 0; }
+
+  .exercise { border: 1px solid var(--border); border-radius: 8px; padding: 0 22px 18px; margin: 32px 0; }
+  .exercise > .ex-head {
+    margin: 0 -22px 16px; padding: 14px 22px; border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0; background: var(--code-bg);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ex-head .num { font-weight: 700; }
+  .level {
+    display: inline-block; padding: 2px 10px; font-size: 0.72rem; border-radius: 999px;
+    color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--hard);
+  }
+
+  .step {
+    background: var(--code-bg); border-left: 4px solid var(--accent);
+    border-radius: 6px; padding: 14px 18px; margin: 18px 0;
+  }
+  .step .step-number {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 2px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;
+  }
+  .step h4 { margin: 0 0 6px; color: var(--fg); text-transform: none; letter-spacing: 0; font-size: 1.02rem; }
+
+  .callout { border-left: 4px solid; padding: 12px 16px; border-radius: 4px; margin: 18px 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout.tip { background: var(--tip-bg); border-color: var(--tip-border); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+  .checkpoint {
+    background: #eef6ff; border: 1px dashed var(--accent);
+    border-radius: 6px; padding: 12px 16px; margin: 18px 0;
+  }
+  .checkpoint strong { color: var(--accent); }
+
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+
+  nav.toc { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin-bottom: 32px; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 1.1rem; border: none; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc li { margin: 3px 0; }
+
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Hard Exercises — Step-by-Step Guide</h1>
+  <p class="subtitle">Level up your RecyclerView: long-press handling, callback interfaces, and the modern <code>ListAdapter</code> + <code>DiffUtil</code>.</p>
+  <div class="meta">
+    <span class="badge">Kotlin</span>
+    <span class="badge">RecyclerView</span>
+    <span class="badge">Hard</span>
+    <span class="badge">3 exercises</span>
+    <span class="badge">~90 minutes</span>
+  </div>
+</header>
+
+<div class="callout tip">
+  <strong>How to use this guide</strong>
+  Unlike the solutions file (which just shows the final answer), this guide walks you through <em>building</em> each feature yourself. Type the code — don't copy-paste. Stop at every <strong>Checkpoint</strong> and run the app before moving on.
+</div>
+
+<div class="callout warn">
+  <strong>Before you start — be on the right branch</strong>
+  These exercises build on top of the Easy + Medium work. In a terminal:
+  <pre style="margin-top:8px;"><code>git checkout hard-exercise
+git status      # should say "working tree clean"</code></pre>
+  Each exercise below builds on the previous one (H1 → H2 → H3), matching how the branch is structured.
+</div>
+
+<nav class="toc">
+  <h2>What you'll learn</h2>
+  <ol>
+    <li><a href="#h1">H1 — Long-press a row and log it (a second lambda)</a></li>
+    <li><a href="#h2">H2 — Replace the lambdas with a callback interface</a></li>
+    <li><a href="#h3">H3 — Migrate to ListAdapter + DiffUtil</a></li>
+    <li><a href="#wrap">Wrap-up &amp; self-check</a></li>
+  </ol>
+</nav>
+
+<!-- ============================== H1 ============================== -->
+<div class="exercise" id="h1">
+  <div class="ex-head"><span class="level">Hard</span><span class="num">H1.</span> Long-press a row and print it to Logcat</div>
+
+  <h4>The concept first</h4>
+  <p>A normal tap fires <code>setOnClickListener</code>. A <em>long</em> press (press and hold) fires <code>setOnLongClickListener</code>. The big difference: the long-click listener must <strong>return a <code>Boolean</code></strong>:</p>
+  <ul>
+    <li><code>true</code> = "I handled this long-press" → the normal click will <em>not</em> also fire.</li>
+    <li><code>false</code> = "I didn't handle it" → Android may then deliver a normal click too.</li>
+  </ul>
+  <p>Just like the existing click, we don't want the adapter to <em>decide</em> what happens — we want the caller (the Activity) to decide. So we add a <strong>second lambda</strong> parameter, mirroring the click one you already have.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Add a second lambda to the adapter's constructor</h4>
+    <p>Open <code>StudentAdapter.kt</code>. You already have <code>onItemClick</code>. Add <code>onItemLongClick</code> right below it.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>class StudentAdapter(
+    private val students: List&lt;Student&gt;,
+    private val onItemClick: (Student) -&gt; Unit,
+    private val onItemLongClick: (Student) -&gt; Unit      // ← NEW
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Attach the long-click listener in the ViewHolder's <code>init</code></h4>
+    <p>Find the <code>init { ... }</code> block where <code>setOnClickListener</code> already lives. Add the long-click listener right after it. Notice it ends with <code>true</code>.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt — inside StudentViewHolder.init</span>
+<pre><code>itemView.setOnClickListener {
+    val position = bindingAdapterPosition
+    if (position != RecyclerView.NO_POSITION) {
+        onItemClick(students[position])
+    }
+}
+
+// ↓ NEW: long-press handling
+itemView.setOnLongClickListener {
+    val position = bindingAdapterPosition
+    if (position != RecyclerView.NO_POSITION) {
+        onItemLongClick(students[position])
+        true     // we handled it → don't also fire a normal click
+    } else {
+        false
+    }
+}</code></pre>
+
+  <div class="callout danger">
+    <strong>Why <code>bindingAdapterPosition</code> again?</strong>
+    Same reason as the click listener: the row gets recycled while scrolling, so you must read the <em>current</em> position at press-time, not a captured one. Reading a stale index can long-press the wrong student or crash with <code>IndexOutOfBounds</code>.
+  </div>
+
+  <div class="step">
+    <span class="step-number">STEP 3</span>
+    <h4>Pass the new lambda from <code>MainActivity</code> and log inside it</h4>
+    <p>Your current call passes a single trailing lambda for clicks. Now you must pass <em>two</em> named arguments because there are two lambdas.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import android.util.Log
+// …
+
+rvStudents.adapter = StudentAdapter(
+    sortedStudents,
+    onItemClick = { clicked -&gt;
+        Toast.makeText(
+            this,
+            "Selected: ${clicked.name} (${clicked.id})",
+            Toast.LENGTH_SHORT
+        ).show()
+    },
+    onItemLongClick = { longPressed -&gt;
+        Log.d("StudentRoster", "Long-pressed: ${longPressed.name} (${longPressed.id})")
+    }
+)</code></pre>
+
+  <div class="callout warn">
+    <strong>Trailing-lambda no longer works here</strong>
+    With two lambdas you can't use the short <code>StudentAdapter(list) { ... }</code> trailing form. Use named arguments (<code>onItemClick =</code>, <code>onItemLongClick =</code>) so it's clear which is which.
+  </div>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app. Open <em>Logcat</em> (bottom of Android Studio) and type <code>StudentRoster</code> in the filter box. Press and hold any row for ~1 second. You should see <code>Long-pressed: …</code> appear, and the normal "Selected" Toast should <em>not</em> fire on that gesture.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>Both Toast and log fire on long-press</td><td>You returned <code>false</code> instead of <code>true</code>.</td></tr>
+      <tr><td>Nothing in Logcat</td><td>Wrong filter tag, or wrong log level. Make sure the tag matches and level is "Debug".</td></tr>
+      <tr><td>App won't compile</td><td>You forgot to pass <code>onItemLongClick</code> — every <code>StudentAdapter(...)</code> call now requires it.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================== H2 ============================== -->
+<div class="exercise" id="h2">
+  <div class="ex-head"><span class="level">Hard</span><span class="num">H2.</span> Replace the lambdas with a callback interface</div>
+
+  <h4>The concept first</h4>
+  <p>Two lambdas are fine, but as callbacks grow, a long constructor parameter list gets messy. A named <strong>interface</strong> groups related callbacks under one contract and makes the call site read like documentation. This is the classic "Java-style" listener pattern — worth knowing because you'll see it everywhere.</p>
+  <p>We'll fold both the click and long-click from H1 into a single <code>OnStudentClickListener</code>.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Define the interface</h4>
+    <p>At the top of <code>StudentAdapter.kt</code> (above the class), declare the contract — two functions, one per gesture.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt (top of file, below imports)</span>
+<pre><code>interface OnStudentClickListener {
+    fun onStudentClick(student: Student)
+    fun onStudentLongClick(student: Student)
+}</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Swap the two lambdas for one listener in the constructor</h4>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>class StudentAdapter(
+    private val students: List&lt;Student&gt;,
+    private val listener: OnStudentClickListener      // ← replaces the two lambdas
+) : RecyclerView.Adapter&lt;StudentAdapter.StudentViewHolder&gt;() {</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 3</span>
+    <h4>Call the interface methods instead of the lambdas</h4>
+    <p>Inside the ViewHolder's <code>init</code>, replace <code>onItemClick(...)</code> with <code>listener.onStudentClick(...)</code> and <code>onItemLongClick(...)</code> with <code>listener.onStudentLongClick(...)</code>.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt — inside StudentViewHolder.init</span>
+<pre><code>itemView.setOnClickListener {
+    val pos = bindingAdapterPosition
+    if (pos != RecyclerView.NO_POSITION) listener.onStudentClick(students[pos])
+}
+
+itemView.setOnLongClickListener {
+    val pos = bindingAdapterPosition
+    if (pos != RecyclerView.NO_POSITION) {
+        listener.onStudentLongClick(students[pos])
+        true
+    } else {
+        false
+    }
+}</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 4</span>
+    <h4>Make <code>MainActivity</code> implement the interface</h4>
+    <p>Add the interface to the class declaration, then implement its two methods. The Activity itself becomes the listener.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>class MainActivity : AppCompatActivity(), OnStudentClickListener {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // …build students, layoutManager, divider as before…
+
+        val sortedStudents = students.sortedBy { it.name }
+        rvStudents.adapter = StudentAdapter(sortedStudents, this)   // ← "this" IS the listener
+    }
+
+    override fun onStudentClick(student: Student) {
+        Toast.makeText(this, "Selected: ${student.name}", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onStudentLongClick(student: Student) {
+        Log.d("StudentRoster", "Long-pressed: ${student.name}")
+    }
+}</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app. Behavior should be <em>identical</em> to H1 — tap shows a Toast, long-press logs to Logcat. The difference is purely structural: the wiring now flows through a named interface instead of two lambdas.
+  </div>
+
+  <h4>So… lambda or interface?</h4>
+  <table>
+    <thead><tr><th>Situation</th><th>Prefer</th></tr></thead>
+    <tbody>
+      <tr><td>1–2 simple callbacks</td><td>Lambda (less code, idiomatic Kotlin)</td></tr>
+      <tr><td>Many related callbacks</td><td>Interface (groups them, self-documenting)</td></tr>
+      <tr><td>Reused across several screens</td><td>Interface (a named, shareable contract)</td></tr>
+    </tbody>
+  </table>
+  <p>There's no single "right" answer — the goal of this exercise is to <em>feel</em> the trade-off by writing both.</p>
+
+  <div class="callout warn">
+    <strong>Watch out</strong>
+    When an Activity implements many interfaces it can become a "god object". For bigger apps, prefer passing a small dedicated listener object rather than making the Activity implement everything.
+  </div>
+</div>
+
+<!-- ============================== H3 ============================== -->
+<div class="exercise" id="h3">
+  <div class="ex-head"><span class="level">Hard</span><span class="num">H3.</span> Migrate to ListAdapter + DiffUtil</div>
+
+  <h4>The concept first</h4>
+  <p>Right now, if the data changes you'd call <code>notifyDataSetChanged()</code> — which redraws <em>every</em> row, even unchanged ones, with no animation. <code>ListAdapter</code> is a smarter base class: you hand it a new list with <code>submitList(...)</code>, and it uses <strong>DiffUtil</strong> (on a background thread) to compute the <em>minimal</em> set of changes and animate only those rows. This is the modern standard for lists.</p>
+  <p>DiffUtil needs you to answer two questions about any two items:</p>
+  <ul>
+    <li><strong>Are they the same item?</strong> → compare a stable identity (the <code>id</code>).</li>
+    <li><strong>Has the content changed?</strong> → compare all displayed fields (a <code>data class</code>'s <code>==</code> does this).</li>
+  </ul>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Change the base class to <code>ListAdapter</code></h4>
+    <p>Update the imports and the class header. <code>ListAdapter</code> takes two type parameters: the item type and the ViewHolder type, plus a diff callback.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+// (keep RecyclerView, LayoutInflater, View, ViewGroup, TextView, ColorStateList imports)
+
+class StudentAdapter(
+    private val listener: OnStudentClickListener
+) : ListAdapter&lt;Student, StudentAdapter.StudentViewHolder&gt;(StudentDiffCallback) {</code></pre>
+
+  <div class="callout tip">
+    <strong>Notice what disappeared</strong>
+    You no longer pass <code>students: List&lt;Student&gt;</code> into the constructor. <code>ListAdapter</code> stores and manages the list for you.
+  </div>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Delete <code>getItemCount()</code> and use <code>getItem(position)</code></h4>
+    <p><code>ListAdapter</code> already implements <code>getItemCount()</code>. Remove yours. Anywhere you wrote <code>students[position]</code>, switch to <code>getItem(position)</code>.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>// In the click/long-click listeners:
+if (pos != RecyclerView.NO_POSITION) listener.onStudentClick(getItem(pos))
+// …
+if (pos != RecyclerView.NO_POSITION) { listener.onStudentLongClick(getItem(pos)); true } else false
+
+override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+    val student = getItem(position)          // ← was students[position]
+    holder.tvName.text = student.name
+    holder.tvId.text   = student.id
+    holder.tvMail.text = student.email
+    holder.tvAvatar.text = student.name.firstOrNull()?.uppercase() ?: "?"
+}
+
+// ❌ delete this — ListAdapter provides it:
+// override fun getItemCount(): Int = students.size</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 3</span>
+    <h4>Define the DiffUtil callback</h4>
+    <p>Add it inside a <code>companion object</code> at the bottom of the adapter (so there's a single shared instance).</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>companion object {
+    val StudentDiffCallback = object : DiffUtil.ItemCallback&lt;Student&gt;() {
+        // Same item? Compare the stable identity.
+        override fun areItemsTheSame(oldItem: Student, newItem: Student): Boolean =
+            oldItem.id == newItem.id
+
+        // Same content? data class == compares every field for us.
+        override fun areContentsTheSame(oldItem: Student, newItem: Student): Boolean =
+            oldItem == newItem
+    }
+}</code></pre>
+
+  <div class="callout danger">
+    <strong>Don't mix these two up</strong>
+    <code>areItemsTheSame</code> = "is this the same student?" → use <code>id</code>.<br />
+    <code>areContentsTheSame</code> = "did this student's visible data change?" → use <code>==</code>.<br />
+    Swapping them produces wrong or missing animations and can make updates look broken.
+  </div>
+
+  <div class="step">
+    <span class="step-number">STEP 4</span>
+    <h4>Submit the list from <code>MainActivity</code></h4>
+    <p>Instead of passing the list to the constructor, create the adapter once, then feed it data with <code>submitList</code>.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>val adapter = StudentAdapter(this)     // "this" = the OnStudentClickListener from H2
+rvStudents.adapter = adapter
+
+// Hand the data over; DiffUtil works out what changed.
+adapter.submitList(students.sortedBy { it.name })</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app. The list looks the same as before. The win is invisible until data changes — so test it: add a button (or reuse long-press) that calls <code>adapter.submitList(currentList.shuffled())</code> and watch the rows <em>animate</em> into their new positions instead of blinking all at once.
+  </div>
+
+  <div class="callout tip">
+    <strong>Bonus — re-sort with one line</strong>
+    Because the data layer is now reactive, sorting on demand is trivial:
+    <pre style="margin-top:8px;"><code>adapter.submitList(adapter.currentList.sortedByDescending { it.name })</code></pre>
+    No manual <code>notifyItemMoved</code> bookkeeping — DiffUtil animates the moves for you.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>"Unresolved reference: students"</td><td>You removed the constructor list but still reference <code>students[...]</code>. Use <code>getItem(...)</code>.</td></tr>
+      <tr><td>List is always empty</td><td>You forgot to call <code>submitList(...)</code>.</td></tr>
+      <tr><td>No animations on update</td><td><code>areItemsTheSame</code> compares <code>==</code> instead of <code>id</code>, so DiffUtil thinks every item is brand new.</td></tr>
+      <tr><td>Crash: too many type args</td><td>Wrong generics — it's <code>ListAdapter&lt;Student, StudentViewHolder&gt;</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================== WRAP ============================== -->
+<h2 id="wrap">Wrap-up &amp; self-check</h2>
+<p>You took the same screen through three increasingly professional refactors:</p>
+<table>
+  <thead><tr><th>Exercise</th><th>What changed</th><th>Skill unlocked</th></tr></thead>
+  <tbody>
+    <tr><td>H1</td><td>Added a second lambda for long-press</td><td>Multiple callbacks; <code>Boolean</code> return semantics</td></tr>
+    <tr><td>H2</td><td>Folded lambdas into an interface</td><td>The listener pattern; lambda vs interface trade-offs</td></tr>
+    <tr><td>H3</td><td>Moved to <code>ListAdapter</code> + <code>DiffUtil</code></td><td>Efficient, animated, reactive list updates</td></tr>
+  </tbody>
+</table>
+
+<p>Ask yourself:</p>
+<ul>
+  <li>Why must the long-click listener return <code>true</code> to suppress the normal click?</li>
+  <li>When would you choose a lambda over an interface, and vice-versa?</li>
+  <li>What two questions does <code>DiffUtil</code> ask, and which field answers each?</li>
+  <li>Why is <code>submitList</code> better than <code>notifyDataSetChanged()</code>?</li>
+</ul>
+
+<div class="callout tip">
+  <strong>Save your work</strong>
+  When everything runs, commit it:
+  <pre style="margin-top:8px;"><code>git add -A
+git commit -m "feat: implement hard exercises H1-H3"</code></pre>
+  Stuck? The complete reference answers live in <a href="solutions.html">solutions.html</a> — but try this guide to the end first.
+</div>
+
+<footer>
+  STEP IT Academy — Android Kotlin Course (Module 5 · Day 19–20).<br />
+  Instructor: Magn — Hard Exercises Step-by-Step Guide for the Student Roster App.
+</footer>
+
+</div>
+</body>
+</html>
