@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Roster App — Medium Exercises Step-by-Step Guide</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --code-fg: #1f2328;
+    --warn-bg: #fff8c5;
+    --warn-border: #d4a72c;
+    --tip-bg: #dafbe1;
+    --tip-border: #2da44e;
+    --danger-bg: #ffebe9;
+    --danger-border: #cf222e;
+    --level: #bf8700;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; font-size: 16px; }
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.2; }
+  header.hero p.subtitle { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge { display: inline-block; padding: 2px 10px; font-size: 0.8rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; border: 1px solid #b6e3ff; }
+
+  h2 { margin-top: 48px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+  h3 { margin-top: 32px; font-size: 1.2rem; }
+  h4 { margin-top: 20px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code { font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+  .filename { display: inline-block; background: #1f2328; color: #fff; padding: 4px 12px; border-radius: 6px 6px 0 0; font-family: SFMono-Regular, Consolas, monospace; font-size: 0.82rem; margin-bottom: -1px; }
+  .filename + pre { border-top-left-radius: 0; margin-top: 0; }
+
+  .exercise { border: 1px solid var(--border); border-radius: 8px; padding: 0 22px 18px; margin: 32px 0; }
+  .exercise > .ex-head { margin: 0 -22px 16px; padding: 14px 22px; border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; background: var(--code-bg); display: flex; align-items: center; gap: 10px; }
+  .ex-head .num { font-weight: 700; }
+  .level { display: inline-block; padding: 2px 10px; font-size: 0.72rem; border-radius: 999px; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--level); }
+
+  .step { background: var(--code-bg); border-left: 4px solid var(--accent); border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+  .step .step-number { display: inline-block; background: var(--accent); color: #fff; padding: 2px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+  .step h4 { margin: 0 0 6px; color: var(--fg); text-transform: none; letter-spacing: 0; font-size: 1.02rem; }
+
+  .callout { border-left: 4px solid; padding: 12px 16px; border-radius: 4px; margin: 18px 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout.tip { background: var(--tip-bg); border-color: var(--tip-border); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+  .checkpoint { background: #eef6ff; border: 1px dashed var(--accent); border-radius: 6px; padding: 12px 16px; margin: 18px 0; }
+  .checkpoint strong { color: var(--accent); }
+
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+
+  nav.toc { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin-bottom: 32px; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 1.1rem; border: none; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc li { margin: 3px 0; }
+
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Medium Exercises — Step-by-Step Guide</h1>
+  <p class="subtitle">Make the list smarter and prettier: sort it, give each student an avatar, and switch to a grid.</p>
+  <div class="meta">
+    <span class="badge">Kotlin</span>
+    <span class="badge">RecyclerView</span>
+    <span class="badge">Medium</span>
+    <span class="badge">3 exercises</span>
+    <span class="badge">~60 minutes</span>
+  </div>
+</header>
+
+<div class="callout tip">
+  <strong>How to use this guide</strong>
+  Build each feature yourself, type the code, and stop at every <strong>Checkpoint</strong> to run the app before moving on.
+</div>
+
+<div class="callout warn">
+  <strong>Before you start — be on the right branch</strong>
+  These exercises build on top of the Easy work (email field, custom divider).
+  <pre style="margin-top:8px;"><code>git checkout medium-exercise
+git status      # should say "working tree clean"</code></pre>
+</div>
+
+<nav class="toc">
+  <h2>What you'll learn</h2>
+  <ol>
+    <li><a href="#m1">M1 — Sort the list alphabetically</a></li>
+    <li><a href="#m2">M2 — A circular avatar with the first letter</a></li>
+    <li><a href="#m3">M3 — Switch from a list to a 2-column grid</a></li>
+    <li><a href="#wrap">Wrap-up &amp; self-check</a></li>
+  </ol>
+</nav>
+
+<!-- =============================== M1 =============================== -->
+<div class="exercise" id="m1">
+  <div class="ex-head"><span class="level">Medium</span><span class="num">M1.</span> Sort the list alphabetically by name</div>
+
+  <h4>The concept first</h4>
+  <p>Kotlin's <code>sortedBy { ... }</code> returns a <strong>new</strong> sorted list and leaves the original untouched (it does not mutate <code>students</code>). You sort <em>before</em> handing the data to the adapter, so what the adapter receives is already in order.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Sort just before creating the adapter</h4>
+    <p>In <code>MainActivity</code>, between building <code>students</code> and assigning the adapter, add one line.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>// Returns a NEW list ordered A→Z by name; `students` itself is unchanged.
+val sortedStudents = students.sortedBy { it.name }
+
+rvStudents.adapter = StudentAdapter(sortedStudents) { clicked -&gt;
+    Toast.makeText(this, "Selected: ${clicked.name}", Toast.LENGTH_SHORT).show()
+}</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app — students now appear in alphabetical order by name (Chan Dara, Heng Sreypov, …) regardless of the order you typed them in.
+  </div>
+
+  <div class="callout tip">
+    <strong>Try the variations</strong>
+    <ul>
+      <li><code>sortedByDescending { it.name }</code> — Z→A.</li>
+      <li><code>sortedBy { it.name.lowercase() }</code> — case-insensitive.</li>
+      <li><code>sortedWith(compareBy({ it.name }, { it.id }))</code> — by name, then id for ties.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =============================== M2 =============================== -->
+<div class="exercise" id="m2">
+  <div class="ex-head"><span class="level">Medium</span><span class="num">M2.</span> A circular avatar showing the first letter</div>
+
+  <h4>The concept first</h4>
+  <p>To show a <em>letter</em> inside a circle, the easiest tool is a <code>TextView</code> with a circular background — a plain <code>ImageView</code> can't draw text. We'll restructure each row into <strong>[avatar] + [text column]</strong> using a horizontal <code>LinearLayout</code>.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Create a circular background drawable</h4>
+    <p>Right-click <code>res/drawable</code> → <em>New → Drawable Resource File</em>, name it <code>bg_avatar_circle</code>. An <code>oval</code> with equal width/height renders as a circle.</p>
+  </div>
+  <span class="filename">res/drawable/bg_avatar_circle.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval"&gt;
+    &lt;solid android:color="#1976D2" /&gt;
+&lt;/shape&gt;</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Restructure the row layout</h4>
+    <p>Wrap the existing text views in a <em>horizontal</em> layout, with the avatar TextView first and the name/ID/email moved into an inner <em>vertical</em> column that takes the remaining width (<code>layout_weight="1"</code>).</p>
+  </div>
+  <span class="filename">res/layout/item_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:background="?android:attr/selectableItemBackground"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvAvatar"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_avatar_circle"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="S" /&gt;
+
+    &lt;LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"&gt;
+
+        &lt;TextView
+            android:id="@+id/tvName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="Sok Sophea" /&gt;
+
+        &lt;TextView
+            android:id="@+id/tvId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textColor="?android:attr/textColorSecondary"
+            tools:text="STEP2024001" /&gt;
+
+        &lt;TextView
+            android:id="@+id/textMail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp"
+            android:textColor="?android:attr/textColorSecondary"
+            tools:text="Email" /&gt;
+    &lt;/LinearLayout&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 3</span>
+    <h4>Set the first letter in the adapter</h4>
+    <p>Add the avatar reference to the ViewHolder, then compute the first letter in <code>onBindViewHolder</code>.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    val tvAvatar: TextView = itemView.findViewById(R.id.tvAvatar)   // ← new
+    val tvName:   TextView = itemView.findViewById(R.id.tvName)
+    val tvId:     TextView = itemView.findViewById(R.id.tvId)
+    val tvMail:   TextView = itemView.findViewById(R.id.textMail)
+    // …
+}
+
+override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+    val student = students[position]
+    holder.tvName.text = student.name
+    holder.tvId.text   = student.id
+    holder.tvMail.text = student.email
+
+    // First letter, uppercased. firstOrNull() guards an empty name.
+    holder.tvAvatar.text = student.name.firstOrNull()?.uppercase() ?: "?"
+}</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app — each row has a blue circle on the left showing the student's first initial, with name/ID/email to its right.
+  </div>
+
+  <div class="callout tip">
+    <strong>Bonus — a stable color per student</strong>
+    Tint each circle from a small palette so students get different (but consistent) colors. Use <code>backgroundTintList</code>, not <code>setTint</code> on the shared drawable, to avoid affecting other rows:
+    <pre style="margin-top:8px;"><code>import android.content.res.ColorStateList
+
+private val AVATAR_COLORS = listOf(
+    0xFF1976D2.toInt(), 0xFF388E3C.toInt(), 0xFFD32F2F.toInt(),
+    0xFF7B1FA2.toInt(), 0xFFF57C00.toInt(), 0xFF00796B.toInt()
+)
+
+// in onBindViewHolder:
+val color = AVATAR_COLORS[student.name.hashCode().mod(AVATAR_COLORS.size)]
+holder.tvAvatar.backgroundTintList = ColorStateList.valueOf(color)</code></pre>
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>Avatar is a square, not a circle</td><td>Width and height differ, or the shape isn't <code>oval</code>.</td></tr>
+      <tr><td>All avatars share one color even with the bonus</td><td>You called <code>setTint</code> on the shared drawable. Use <code>backgroundTintList</code> instead.</td></tr>
+      <tr><td>Text column overlaps the avatar</td><td>Inner column missing <code>layout_width="0dp"</code> + <code>layout_weight="1"</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- =============================== M3 =============================== -->
+<div class="exercise" id="m3">
+  <div class="ex-head"><span class="level">Medium</span><span class="num">M3.</span> Switch from a list to a 2-column grid</div>
+
+  <h4>The concept first</h4>
+  <p>The <strong>LayoutManager</strong> alone decides how items are arranged. Swapping <code>LinearLayoutManager</code> for <code>GridLayoutManager(this, 2)</code> turns the vertical list into a 2-column grid — without touching the adapter, the data, or the row layout. This separation is what makes RecyclerView so flexible.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Change one line (and its import)</h4>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import androidx.recyclerview.widget.GridLayoutManager
+
+// Before:
+// rvStudents.layoutManager = LinearLayoutManager(this)
+
+// After — 2 columns:
+rvStudents.layoutManager = GridLayoutManager(this, 2)</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app — students now flow into two columns. The adapter and item layout didn't change at all.
+  </div>
+
+  <div class="callout warn">
+    <strong>What you'll notice about the divider</strong>
+    The <code>DividerItemDecoration</code> from the Easy exercises draws horizontal lines between rows, which looks a bit odd in a grid (it won't draw vertical lines between columns). For grids, even <em>spacing</em> usually looks better than dividers — an optional next step is to write a small custom <code>ItemDecoration</code> that adds margins around each cell.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>Still one column</td><td>You changed the import but not the <code>layoutManager = …</code> line.</td></tr>
+      <tr><td>Cells look cramped/uneven</td><td>Row root width should be <code>match_parent</code> so each cell fills its column.</td></tr>
+      <tr><td><code>Unresolved reference: LinearLayoutManager</code></td><td>You removed its import but a leftover reference remains. Replace all of them with <code>GridLayoutManager</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- =============================== WRAP =============================== -->
+<h2 id="wrap">Wrap-up &amp; self-check</h2>
+<table>
+  <thead><tr><th>Exercise</th><th>What changed</th><th>Skill</th></tr></thead>
+  <tbody>
+    <tr><td>M1</td><td>Sorted the data before binding</td><td><code>sortedBy</code> and immutable transforms</td></tr>
+    <tr><td>M2</td><td>Avatar circle + first letter</td><td>Drawables, nested layouts, safe tinting</td></tr>
+    <tr><td>M3</td><td>Grid layout</td><td>LayoutManager swapping; UI/data separation</td></tr>
+  </tbody>
+</table>
+
+<p>Ask yourself:</p>
+<ul>
+  <li>Does <code>sortedBy</code> change the original list? Why does that matter?</li>
+  <li>Why use a <code>TextView</code> (not an <code>ImageView</code>) for a letter avatar?</li>
+  <li>Why is <code>backgroundTintList</code> safer than <code>setTint</code> on a recycled drawable?</li>
+  <li>How can swapping one line change the whole layout from a list to a grid?</li>
+</ul>
+
+<div class="callout tip">
+  <strong>Save your work</strong>
+  <pre style="margin-top:8px;"><code>git add -A
+git commit -m "feat: implement medium exercises M1-M3"</code></pre>
+  Next up: the <a href="hard-exercises-guide.html">Hard guide</a>. Full answers are in <a href="solutions.html">solutions.html</a>.
+</div>
+
+<footer>
+  STEP IT Academy — Android Kotlin Course (Module 5 · Day 19–20).<br />
+  Instructor: Magn — Medium Exercises Step-by-Step Guide for the Student Roster App.
+</footer>
+
+</div>
+</body>
+</html>
