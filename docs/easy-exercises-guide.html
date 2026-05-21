@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Roster App — Easy Exercises Step-by-Step Guide</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --code-fg: #1f2328;
+    --warn-bg: #fff8c5;
+    --warn-border: #d4a72c;
+    --tip-bg: #dafbe1;
+    --tip-border: #2da44e;
+    --danger-bg: #ffebe9;
+    --danger-border: #cf222e;
+    --level: #2da44e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; font-size: 16px; }
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header.hero { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  header.hero h1 { margin: 0 0 8px; font-size: 2.2rem; line-height: 1.2; }
+  header.hero p.subtitle { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge { display: inline-block; padding: 2px 10px; font-size: 0.8rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; border: 1px solid #b6e3ff; }
+
+  h2 { margin-top: 48px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+  h3 { margin-top: 32px; font-size: 1.2rem; }
+  h4 { margin-top: 20px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin: 12px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code { font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+  .filename { display: inline-block; background: #1f2328; color: #fff; padding: 4px 12px; border-radius: 6px 6px 0 0; font-family: SFMono-Regular, Consolas, monospace; font-size: 0.82rem; margin-bottom: -1px; }
+  .filename + pre { border-top-left-radius: 0; margin-top: 0; }
+
+  .exercise { border: 1px solid var(--border); border-radius: 8px; padding: 0 22px 18px; margin: 32px 0; }
+  .exercise > .ex-head { margin: 0 -22px 16px; padding: 14px 22px; border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; background: var(--code-bg); display: flex; align-items: center; gap: 10px; }
+  .ex-head .num { font-weight: 700; }
+  .level { display: inline-block; padding: 2px 10px; font-size: 0.72rem; border-radius: 999px; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--level); }
+
+  .step { background: var(--code-bg); border-left: 4px solid var(--accent); border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+  .step .step-number { display: inline-block; background: var(--accent); color: #fff; padding: 2px 10px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+  .step h4 { margin: 0 0 6px; color: var(--fg); text-transform: none; letter-spacing: 0; font-size: 1.02rem; }
+
+  .callout { border-left: 4px solid; padding: 12px 16px; border-radius: 4px; margin: 18px 0; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  .callout.tip { background: var(--tip-bg); border-color: var(--tip-border); }
+  .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+  .callout.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+  .checkpoint { background: #eef6ff; border: 1px dashed var(--accent); border-radius: 6px; padding: 12px 16px; margin: 18px 0; }
+  .checkpoint strong { color: var(--accent); }
+
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+
+  nav.toc { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px; margin-bottom: 32px; }
+  nav.toc h2 { margin: 0 0 8px; font-size: 1.1rem; border: none; padding: 0; }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc li { margin: 3px 0; }
+
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="hero">
+  <h1>Easy Exercises — Step-by-Step Guide</h1>
+  <p class="subtitle">Your first changes to a working RecyclerView: grow the data, style the divider, and add a new field.</p>
+  <div class="meta">
+    <span class="badge">Kotlin</span>
+    <span class="badge">RecyclerView</span>
+    <span class="badge">Easy</span>
+    <span class="badge">3 exercises</span>
+    <span class="badge">~40 minutes</span>
+  </div>
+</header>
+
+<div class="callout tip">
+  <strong>How to use this guide</strong>
+  This walks you through <em>making</em> each change yourself, not just the final answer. Type the code, and stop at every <strong>Checkpoint</strong> to run the app before moving on.
+</div>
+
+<div class="callout warn">
+  <strong>Before you start — be on the right branch</strong>
+  These exercises start from the finished baseline app (the one you built in <a href="tutorial.html">tutorial.html</a>).
+  <pre style="margin-top:8px;"><code>git checkout easy-exercise
+git status      # should say "working tree clean"</code></pre>
+</div>
+
+<nav class="toc">
+  <h2>What you'll learn</h2>
+  <ol>
+    <li><a href="#e1">E1 — Add more students (and why nothing else changes)</a></li>
+    <li><a href="#e2">E2 — Style the divider with a custom drawable</a></li>
+    <li><a href="#e3">E3 — Add an email field across model, layout, adapter</a></li>
+    <li><a href="#wrap">Wrap-up &amp; self-check</a></li>
+  </ol>
+</nav>
+
+<!-- =============================== E1 =============================== -->
+<div class="exercise" id="e1">
+  <div class="ex-head"><span class="level">Easy</span><span class="num">E1.</span> Add more students to the list</div>
+
+  <h4>The concept first</h4>
+  <p>The adapter never hard-codes "how many rows" — it asks the data via <code>getItemCount()</code>, which returns <code>students.size</code>. So when you add items to the list, the RecyclerView automatically shows them. This is the whole point of the adapter pattern: <strong>the UI scales with the data for free.</strong></p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Open MainActivity and find the student list</h4>
+    <p>Locate the <code>val students = listOf( ... )</code> block in <code>onCreate</code>.</p>
+  </div>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Add 5 new students</h4>
+    <p>Add them before the closing <code>)</code>. Make sure every line except the last ends with a comma.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>val students = listOf(
+    Student("STEP2024001", "Sok Sophea"),
+    Student("STEP2024002", "Chan Dara"),
+    Student("STEP2024003", "Ly Sovann"),
+    Student("STEP2024004", "Heng Sreypov"),
+    Student("STEP2024005", "Pich Makara"),
+    // ↓ 5 new students
+    Student("STEP2024006", "Nuon Sochea"),
+    Student("STEP2024007", "Ros Vichet"),
+    Student("STEP2024008", "Meas Chantrea"),
+    Student("STEP2024009", "Sam Bopha"),
+    Student("STEP2024010", "Kem Veasna")
+)</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app and scroll. You should see all 10 students. You changed <em>only</em> the data — the adapter, layout, and ViewHolder were untouched.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>Red underline / won't compile</td><td>Missing comma between items, or a comma after the last item.</td></tr>
+      <tr><td>New students don't appear</td><td>You added them outside the <code>listOf(...)</code> parentheses.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- =============================== E2 =============================== -->
+<div class="exercise" id="e2">
+  <div class="ex-head"><span class="level">Easy</span><span class="num">E2.</span> Style the divider with a custom color</div>
+
+  <h4>The concept first</h4>
+  <p>The line between rows is drawn by a <code>DividerItemDecoration</code>. By default it uses the theme's built-in <code>listDivider</code>, which you can't easily recolor. To control the color and thickness, you supply your <em>own</em> drawable and hand it to the decoration with <code>setDrawable(...)</code>.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Create a divider drawable</h4>
+    <p>Right-click <code>res/drawable</code> → <em>New → Drawable Resource File</em>, name it <code>divider_student</code>. A divider is just a thin rectangle with a height and a color.</p>
+  </div>
+  <span class="filename">res/drawable/divider_student.xml</span>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle"&gt;
+    &lt;size android:height="2dp" /&gt;
+    &lt;!-- ARGB: first two hex digits = transparency (alpha) --&gt;
+    &lt;solid android:color="#FF1976D2" /&gt;   &lt;!-- solid blue --&gt;
+&lt;/shape&gt;</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Tell the decoration to use your drawable</h4>
+    <p>In <code>MainActivity</code>, where you set up the RecyclerView, build a <code>DividerItemDecoration</code>, load your drawable, and attach it.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DividerItemDecoration
+
+val divider = DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
+ContextCompat.getDrawable(this, R.drawable.divider_student)?.let { drawable -&gt;
+    divider.setDrawable(drawable)
+}
+rvStudents.addItemDecoration(divider)</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    Run the app — the lines between rows should now be blue and 2dp thick. Try changing the color to <code>#22000000</code> (a subtle 12% black) and re-run.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>No divider visible</td><td>You forgot <code>addItemDecoration</code>, or the color is fully transparent (alpha <code>00</code>).</td></tr>
+      <tr><td><code>Unresolved reference: divider_student</code></td><td>File name typo, or it's not under <code>res/drawable</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- =============================== E3 =============================== -->
+<div class="exercise" id="e3">
+  <div class="ex-head"><span class="level">Easy</span><span class="num">E3.</span> Add an email field to each student</div>
+
+  <h4>The concept first</h4>
+  <p>Showing a new piece of data touches <strong>three layers</strong>, always in this order:</p>
+  <ol>
+    <li><strong>Model</strong> — the <code>Student</code> data class gains a field.</li>
+    <li><strong>Layout</strong> — the row XML gains a <code>TextView</code> to show it.</li>
+    <li><strong>Adapter</strong> — bind the field into that TextView.</li>
+  </ol>
+  <p>Then you must provide the new value everywhere a <code>Student</code> is created.</p>
+
+  <div class="step">
+    <span class="step-number">STEP 1</span>
+    <h4>Add the field to the model</h4>
+  </div>
+  <span class="filename">Student.kt</span>
+<pre><code>data class Student(
+    val id: String,
+    val name: String,
+    val email: String          // ← new
+)</code></pre>
+
+  <div class="callout danger">
+    <strong>Expect compile errors now — that's normal</strong>
+    The moment you add <code>email</code>, every existing <code>Student("…", "…")</code> call goes red because it's missing the third argument. You'll fix them in Step 4. Kotlin is protecting you from forgetting.
+  </div>
+
+  <div class="step">
+    <span class="step-number">STEP 2</span>
+    <h4>Add a TextView to the row layout</h4>
+    <p>Add it below the existing ID TextView.</p>
+  </div>
+  <span class="filename">res/layout/item_student.xml</span>
+<pre><code>    &lt;TextView
+        android:id="@+id/tvId"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="STEP2024001" /&gt;
+
+    &lt;!-- ↓ new email row --&gt;
+    &lt;TextView
+        android:id="@+id/textMail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="sophea@step.edu" /&gt;</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 3</span>
+    <h4>Bind the field in the adapter</h4>
+    <p>Add a reference in the ViewHolder, then set its text in <code>onBindViewHolder</code>.</p>
+  </div>
+  <span class="filename">StudentAdapter.kt</span>
+<pre><code>inner class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    val tvName: TextView = itemView.findViewById(R.id.tvName)
+    val tvId:   TextView = itemView.findViewById(R.id.tvId)
+    val tvMail: TextView = itemView.findViewById(R.id.textMail)   // ← new
+    // …
+}
+
+override fun onBindViewHolder(holder: StudentViewHolder, position: Int) {
+    val student = students[position]
+    holder.tvName.text = student.name
+    holder.tvId.text   = student.id
+    holder.tvMail.text = student.email                            // ← new
+}</code></pre>
+
+  <div class="step">
+    <span class="step-number">STEP 4</span>
+    <h4>Provide an email for every student</h4>
+    <p>Go back to <code>MainActivity</code> and add the third argument to each <code>Student(...)</code>. A simple pattern: the given name, lowercased, <code>@step.edu</code>.</p>
+  </div>
+  <span class="filename">MainActivity.kt</span>
+<pre><code>Student("STEP2024001", "Sok Sophea", "sophea@step.edu"),
+Student("STEP2024002", "Chan Dara",  "dara@step.edu"),
+Student("STEP2024003", "Ly Sovann",  "sovann@step.edu"),
+// …add an email to every remaining student</code></pre>
+
+  <div class="checkpoint">
+    <strong>✔ Checkpoint</strong>
+    All red errors gone, app runs, and each row now shows three lines: name, ID, and email.
+  </div>
+
+  <h4>Common mistakes</h4>
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
+    <tbody>
+      <tr><td>Won't compile, "No value passed for parameter email"</td><td>You missed adding the email to one of the <code>Student(...)</code> calls.</td></tr>
+      <tr><td><code>NullPointerException</code> on <code>tvMail</code></td><td>The <code>@+id/textMail</code> in the layout doesn't match the <code>findViewById(R.id.textMail)</code> in the adapter.</td></tr>
+      <tr><td>Email shows but name/id gone</td><td>You replaced a TextView instead of adding a new one.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- =============================== WRAP =============================== -->
+<h2 id="wrap">Wrap-up &amp; self-check</h2>
+<table>
+  <thead><tr><th>Exercise</th><th>What changed</th><th>Skill</th></tr></thead>
+  <tbody>
+    <tr><td>E1</td><td>Grew the data list</td><td>Why the adapter scales with data automatically</td></tr>
+    <tr><td>E2</td><td>Custom divider drawable</td><td>ItemDecoration + drawable resources</td></tr>
+    <tr><td>E3</td><td>Added an email field end-to-end</td><td>The model → layout → adapter data flow</td></tr>
+  </tbody>
+</table>
+
+<p>Ask yourself:</p>
+<ul>
+  <li>Why didn't adding students require any change to the adapter?</li>
+  <li>What are the three layers you must touch to display a new field?</li>
+  <li>Why does adding a field to a <code>data class</code> break existing code — and why is that helpful?</li>
+</ul>
+
+<div class="callout tip">
+  <strong>Save your work</strong>
+  <pre style="margin-top:8px;"><code>git add -A
+git commit -m "feat: implement easy exercises E1-E3"</code></pre>
+  Next up: the <a href="medium-exercises-guide.html">Medium guide</a>. Full answers are in <a href="solutions.html">solutions.html</a>.
+</div>
+
+<footer>
+  STEP IT Academy — Android Kotlin Course (Module 5 · Day 19–20).<br />
+  Instructor: Magn — Easy Exercises Step-by-Step Guide for the Student Roster App.
+</footer>
+
+</div>
+</body>
+</html>
